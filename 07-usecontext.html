@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6 – useContext : plus jamais de prop-drilling</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.8; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        pre { background:#1e293b; color:#e2e8f0; padding:1.8rem; border-radius:16px; }
+        .blague { background:#fdf4ff; padding:2rem; border-radius:16px; border-left:12px solid #ec4899; margin:3rem 0; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 6 – useContext<br>
+        <small style="color:#64748b;">Le téléporteur qui fait disparaître le prop-drilling</small>
+    </h1>
+
+    <div class="blague">
+        <p>Prop-drilling en 2025, c’est comme envoyer un fax :<br>
+        <strong>Techniquement ça marche… mais tout le monde te juge.</strong></p>
+    </div>
+
+    <h2>Exemple complet : le thème dark/light de Mohammed</h2>
+
+    <pre>
+// ThemeContext.jsx
+import { createContext, useContext, useState } from 'react';
+const ThemeContext = createContext();
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState('light');
+  const toggle = () => setTheme(t => t === 'light' ? 'dark' : 'light');
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggle }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export const useTheme = () => useContext(ThemeContext);
+    </pre>
+
+    <pre>
+// N’importe où dans l’appli
+import { useTheme } from './ThemeContext';
+
+function Header() {
+  const { theme, toggle } = useTheme();
+  return <button onClick={toggle}>Mode {theme === 'light' ? 'dark' : 'light'}</button>;
+}
+    </pre>
+
+    <p style="text-align:center; margin:6rem 0; font-size:2em;">
+        <strong>useContext = la téléportation officielle de React</strong><br><br>
+        <a href="./08-forms.html" style="color:#ec4899; font-weight:bold; font-size:1.5em;">
+            Module suivant : Formulaires proprement avec React Hook Form + Joi
+        </a>
+    </p>
+
+</main>
+</body>
+</html>

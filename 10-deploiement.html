@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9 – Build & Déploiement : ton appli dans le monde réel</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.8; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; text-align:center; }
+        .confetti { font-size: 8rem; margin: 2rem 0; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module Final – Build & Déploiement</h1>
+    <div class="confetti">Confetti Confetti Confetti</div>
+
+    <h2>3 commandes pour devenir un dieu du web</h2>
+
+    <pre>
+# 1. Build optimisé (Vite est un monstre)
+npm run build
+
+# 2. Test local
+npx serve dist
+
+# 3. Déploiement gratuit en 10 secondes
+# → Option A : Vercel (le plus rapide)
+vercel --prod
+
+# → Option B : Netlify (le plus beau)
+netlify deploy --prod --dir=dist
+    </pre>
+
+    <div class="blague">
+        <p>Déployer sur Vercel/Netlify en 2025, c’est comme commander un Uber :<br>
+        <strong>Tu pousses un commit → 15 secondes plus tard, ton site est en ligne.<br>
+        Ton grand-père avec son FTP en 2003 : pleure en dial-up.</strong></p>
+    </div>
+
+    <h2>Tu as terminé la formation.</h2>
+    <p style="font-size:2.5em; margin:4rem 0;">
+        Tu sais maintenant :<br><br>
+        JSX • Props • useState • useEffect • Context • Formulaires • Routing • Déploiement<br><br>
+        <strong>Tu es officiellement un développeur React complet.</strong>
+    </p>
+
+    <p style="font-size:3em; color:#ec4899;">
+        Bravo  Perrine <br>
+        va  casser Internet
+    </p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3 – Props : le système sanguin de React</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.8; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2, h3 { color: #2563eb; }
+        pre { background:#1e293b; color:#e2e8f0; padding:1.5rem; border-radius:12px; overflow-x:auto; }
+        .blague { background:#fffbeb; padding:1.5rem; border-radius:12px; border-left:8px solid #f59e0b; margin:2rem 0; }
+        .important { background:#fef3c7; padding:1.5rem; border-radius:12px; border-left:8px solid #f59e0b; }
+        .love { font-size: 3rem; text-align:center; margin:2rem 0; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 3 – Props & Communication<br>
+        <small style="color:#64748b;">Ou comment faire parler tes composants sans qu’ils se tapent dessus</small>
+    </h1>
+
+    <div class="love">Amour</div>
+
+    <div class="blague">
+        <p>Les props, c’est comme les enfants :<br>
+        <strong>Le parent décide de tout, l’enfant fait juste « oui papa » et affiche ce qu’on lui donne.</strong></p>
+    </div>
+
+    <h2>Analogie définitive (à garder toute ta vie)</h2>
+
+    <p>Un composant = une fonction<br>
+    Les props = les arguments de cette fonction</p>
+
+    <pre>
+function direBonjour(prenom) {
+  return "Salut " + prenom + " !";
+}
+direBonjour("Mohammed");  // → "Salut Mohammed !"
+    </pre>
+
+    En React, c’est pareil… mais en plus sexy :
+
+    <pre>
+&lt;UserCard prenom="Marie" age={25} statut="Ninja React" /&gt;
+    </pre>
+
+    <h2>Exemple réel avec Mohammed, Marie, Perrine et Léo</h2>
+
+    <pre>
+// Parent.jsx
+import UserCard from './UserCard';
+
+export default function Parent() {
+  const users = [
+    { id: 1, name: "Mohammed", role: "Le boss du CSS" },
+    { id: 2, name: "Marie",    role: "Reine des props" },
+    { id: 3, name: "Perrine",  role: "Spécialiste hover" },
+    { id: 4, name: "Léo",      role: "Celui qui oublie les exports" }
+  ];
+
+  const supprimer = (id) => {
+    alert("Adieu utilisateur " + id + " ! Tu vas nous manquer… ou pas.");
+  };
+
+  return (
+    &lt;div className="container"&gt;
+      {users.map(user =&gt; (
+        &lt;UserCard 
+          key={user.id}
+          nom={user.name} 
+          role={user.role}
+          onSupprime={() =&gt; supprimer(user.id)}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+    </pre>
+
+    <pre>
+// UserCard.jsx
+export default function UserCard({ nom, role, onSupprime }) {
+  return (
+    &lt;div className="card m-3" style={{width: "18rem"}}&gt;
+      &lt;div className="card-body"&gt;
+        &lt;h5 className="card-title"&gt;{nom}&lt;/h5&gt;
+        &lt;p className="card-text"&gt;{role}&lt;/p&gt;
+        &lt;button onClick={onSupprime} className="btn btn-danger"&gt;
+          Supprimer {nom}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+    </pre>
+
+    <div class="blague">
+        <p>Si tu modifies une prop dans l’enfant :<br>
+        <strong>React t’envoie directement en enfer avec un message « Do not mutate props directly ».</strong></p>
+    </div>
+
+    <h2>Exercice final : crée ta propre liste de contacts</h2>
+
+    <div class="important">
+        <p><strong>Objectif : liste dynamique + suppression</strong></p>
+        <ol>
+            <li>Crée un tableau d’au moins 5 amis (avec nom, âge, super-pouvoir)</li>
+            <li>Crée un composant <code>ContactCard</code></li>
+            <li>Ajoute un bouton « Supprimer » qui appelle une fonction du parent</li>
+            <li>Bonus : un bouton « Like » qui incrémente un compteur de likes</li>
+        </ol>
+    </div>
+
+    <p style="text-align:center; margin:5rem 0; font-size:1.7em;">
+        <strong>Une fois terminé, tu comprendras enfin pourquoi tout le monde dit :<br>
+        « Les props, c’est la vie »</strong><br><br>
+        <a href="/05-usestate.html" style="color:#ec4899; font-weight:bold; font-size:1.2em;">
+             Prochain module : useState – le moment où tout devient interactif
+        </a>
+    </p>
+
+</main>
+</body>
+</html>

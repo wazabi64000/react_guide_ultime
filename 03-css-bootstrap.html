@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2 – CSS & Bootstrap : parce qu’on n’est pas des animaux</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.8; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2, h3 { color: #2563eb; }
+        pre { background:#1e293b; color:#e2e8f0; padding:1.5rem; border-radius:12px; overflow-x:auto; font-size:1.05em; }
+        .blague { background:#f0fdf4; padding:1.5rem; border-radius:12px; border-left:8px solid #22c55e; margin:2rem 0; }
+        .important { background:#fef3c7; padding:1.5rem; border-radius:12px; border-left:8px solid #f59e0b; }
+        .meme { font-size: 3rem; text-align:center; margin:2rem 0; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 2 – CSS & Bootstrap<br>
+        <small style="color:#64748b;">Ou comment passer de « site de 1998 » à « j’ai l’air pro en 5 minutes »</small>
+    </h1>
+
+    <div class="meme">Beauté</div>
+
+    <div class="blague">
+        <p>React sans CSS, c’est comme Mohammed sans café le matin :<br>
+        <strong>Ça fonctionne… mais personne n’a envie de lui parler.</strong></p>
+    </div>
+
+    <h2>Les 3 écoles de pensée (il y en a une pour chaque humeur)</h2>
+
+    <div class="important">
+        <ul>
+            <li><strong>Bootstrap</strong> → « Je veux être beau tout de suite, et j’assume être un peu basic »</li>
+            <li><strong>CSS Modules</strong> → « Je veux être beau ET original, sans que mes styles baisent avec ceux des autres »</li>
+            <li><strong>Tailwind (plus tard)</strong> → « Je veux être beau, rapide, et faire rager les puristes CSS »</li>
+        </ul>
+    </div>
+
+    <h2>Installer Bootstrap en 1 commande (et devenir instantanément canon)</h2>
+
+    <pre>npm install bootstrap</pre>
+
+    Puis dans <code>main.jsx</code> :
+    <pre>import 'bootstrap/dist/css/bootstrap.min.css';</pre>
+
+    <div class="blague">
+        <p>Et là, ton appli passe de « site géocities » à « landing page startup qui a levé 3 millions » en 0,3 seconde.</p>
+    </div>
+
+    <h2>Le combo de la mort : Bootstrap + CSS Modules</h2>
+
+    <pre>
+// Card.jsx
+import styles from './Card.module.css';
+
+export default function Card({ title, content }) {
+  return (
+    &lt;div className={`card shadow-lg ${styles.marieCard}`}&gt;
+      &lt;div className="card-body"&gt;
+        &lt;h5 className="card-title"&gt;{title}&lt;/h5&gt;
+        &lt;p className="card-text"&gt;{content}&lt;/p&gt;
+        &lt;button className="btn btn-danger btn-sm"&gt;Supprimer&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+    </pre>
+
+    <pre>
+// Card.module.css
+.marieCard {
+  transition: transform 0.3s ease;
+  border: 3px solid #ec4899 !important;
+}
+.marieCard:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+    </pre>
+
+    <div class="blague">
+        <p>Grâce à CSS Modules, même si Perrine fait une carte rose fluo dans son coin, elle ne va pas contaminer le reste du projet.<br>
+        C’est comme mettre Léo en quarantaine quand il tousse.</p>
+    </div>
+
+    <h2>Exercice pratique : deviens un dieu du style</h2>
+
+    <div class="important">
+        <p><strong>Mission « Marie mérite le meilleur »</strong></p>
+        <ol>
+            <li>Crée <code>src/components/ProfileCard.jsx</code> + <code>ProfileCard.module.css</code></li>
+            <li>Utilise la structure Bootstrap <code>card</code> avec image ronde en haut</li>
+            <li>Ajoute une animation au hover : la carte grandit + ombre qui explose</li>
+            <li>Met une bordure arc-en-ciel parce qu’on est en 2025 et qu’on fait ce qu’on veut</li>
+        </ol>
+    </div>
+
+    <p style="text-align:center; margin:5rem 0; font-size:1.6em;">
+        <strong>Une fois terminé, tu pourras enfin dire :<br>
+        « Oui, je code React… et oui, c’est joli. »</strong><br><br>
+        <a href="/04-props.html" style="color:#ec4899; font-weight:bold;"> Module suivant : Les Props – la drogue légale des composants</a>
+    </p>
+
+</main>
+</body>
+</html>

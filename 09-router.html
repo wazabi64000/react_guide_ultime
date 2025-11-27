@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 8 – React Router : navigation comme un grand</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 8 – React Router v6<br>
+        <small style="color:#64748b;">Parce que recharger la page en 2025, c’est un crime</small>
+    </h1>
+
+    <div class="blague">
+        <p>Avant React Router : <code>window.location = "/profil"</code><br>
+        Après React Router : <code>navigate("/profil")</code><br>
+        <strong>La différence ? Un développeur heureux vs un développeur en enfer.</strong></p>
+    </div>
+
+    <h2>Installation + setup en 30 secondes</h2>
+    <pre>
+npm install react-router-dom
+
+// main.jsx
+import { BrowserRouter } from 'react-router-dom';
+<BrowserRouter><App /></BrowserRouter>
+    </pre>
+
+    <h2>Routes dans App.jsx</h2>
+    <pre>
+<Routes>
+  <Route path="/" element={<Home />} />
+  <Route path="/profil" element={<Profil />} />
+  <Route path="/login" element={<Login />} />
+  <Route path="*" element={<NotFound />} />
+</Routes>
+    </pre>
+
+    <h2>Redirection après login (le vrai pouvoir)</h2>
+    <pre>
+const navigate = useNavigate();
+const login = () => {
+  // ...logique de connexion
+  navigate("/dashboard"); // Trop la classe
+};
+    </pre>
+
+    <p style="text-align:center; margin:6rem 0; font-size:2em;">
+        <strong>Tu viens de créer une vraie SPA. Tu peux être fier.</strong><br><br>
+        <a href="./10-deploiement.html" style="color:#ec4899; font-weight:bold; font-size:1.5em;">
+            Module final : Build & Déploiement – montre ton bébé au monde
+        </a>
+    </p>
+
+</main>
+</body>
+</html>

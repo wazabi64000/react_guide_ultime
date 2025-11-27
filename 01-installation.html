@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 0 – Installation React + Vite (le plus rapide du Far West)</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.7; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2, h3 { color: #2563eb; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 1.5rem; border-radius: 12px; overflow-x: auto; font-size: 1.1em; }
+        .blague { background: #f0fdf4; padding: 1.2rem; border-radius: 10px; border-left: 6px solid #22c55e; margin: 2rem 0; }
+        .important { background: #fef3c7; padding: 1.2rem; border-radius: 10px; border-left: 6px solid #f59e0b; }
+        .terminal { font-family: 'Courier New', monospace; background: #0f172a; color: #22d3ee; padding: 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 0 – Installation React + Vite<br>
+        <small style="color:#64748b;">Ou comment démarrer un projet React avant que ton café ait refroidi</small>
+    </h1>
+
+    <div class="blague">
+        <p>Create React App en 2025 ?<br>
+        <strong>C’est comme arriver en soirée avec un Nokia 3310 : ça marche, mais tout le monde te regarde bizarre.</strong></p>
+    </div>
+
+    <h2>Bienvenue dans l’ère moderne : Vite, le Flash Gordon des bundlers</h2>
+
+    <p>Vite (qui veut dire « rapide » en français, et oui, on est chauvins) est devenu le standard absolu pour lancer un projet React en 2025.</p>
+
+    <div class="important">
+        <p><strong>Pourquoi Vite explose Create React App en 3 rounds ?</strong></p>
+        <ul>
+            <li>Démarrage du serveur de dev en < 300 ms (même sur un projet de 500 composants)</li>
+            <li>Hot Module Replacement (HMR) tellement rapide que tu vas croire à la magie</li>
+            <li>Pas de bundling en dev → ton navigateur charge directement les modules ES natifs</li>
+            <li>Et surtout : plus besoin d’attendre 45 secondes en hurlant « MAIS POURQUOI IL RECOMPIIIIILE ?! »</li>
+        </ul>
+    </div>
+
+    <h2>Installation en 4 commandes (oui, seulement 4, on n’est pas chez Windows Vista)</h2>
+
+    <p>Ouvre ton terminal et tape ça comme un pro :</p>
+
+    <pre class="terminal">
+# 1. Crée ton projet (le @latest, c’est pour les winners)
+npm create vite@latest mon-super-projet-react -- --template react
+
+# 2. Entre dans le dossier (classique mais indispensable)
+cd mon-super-projet-react
+
+# 3. Installe les dépendances (allez les petits paquets, au boulot !)
+npm install
+
+# 4. Lance le serveur de développement (et là… la magie)
+npm run dev
+    </pre>
+
+    <div class="blague">
+        <p>Temps moyen pour que Vite démarre :<br>
+        <strong>0,8 seconde</strong><br>
+        Temps moyen pour que Create React App démarre :<br>
+        <strong>Le temps de faire un enfant + l’envoyer à l’université</strong>
+        </p>
+    </div>
+
+    <h2>Ce qui se passe sous le capot (et pourquoi tu vas adorer)</h2>
+
+    <p>Quand tu ouvres <a href="http://localhost:5173" target="_blank">http://localhost:5173</a>, tu verras :</p>
+    <ul>
+        <li>Un magnifique compteur qui tourne (le fameux « Hello World » des frameworks)</li>
+        <li>Un rechargement automatique dès que tu sauves un fichier (même pas besoin de F5, on est en 2025)</li>
+    </ul>
+
+    <h2>Les fichiers qui comptent vraiment</h2>
+
+    <table style="width:100%; margin:2rem 0;">
+        <tr><th>Fichier</th><th>Rôle</th><th>Blague associée</th></tr>
+        <tr><td><code>main.jsx</code></td><td>Point d’entrée : c’est lui qui dit « React, envahis cette page ! »</td><td>Comme le DJ qui lance la musique à la soirée</td></tr>
+        <tr><td><code>App.jsx</code></td><td>Ton composant principal, ton terrain de jeu</td><td>C’est ta toile blanche… ou ton mur Facebook en 2008</td></tr>
+        <tr><td><code>index.html</code></td><td>La coquille vide où React va tout injecter</td><td>Comme une coquille Saint-Jacques sans la noix</td></tr>
+    </table>
+
+    <h2>Exercice pratique (le premier d’une longue série)</h2>
+
+    <div class="important">
+        <p><strong>Mission, si tu l’acceptes :</strong></p>
+        <ol>
+            <li>Lance le projet avec <code>npm run dev</code></li>
+            <li>Ouvre <code>src/App.jsx</code></li>
+            <li>Remplace tout le contenu du <code>&lt;h1&gt;</code> par :<br>
+                <strong>&lt;h1&gt;Salut, je suis [TON PRÉNOM], et je domine déjà React !&lt;/h1&gt;</strong></li>
+            <li>Sauvegarde</li>
+            <li>Regarde ton navigateur se mettre à jour TOUT SEUL</li>
+            <li>Hurle « C’EST DE LA MAGIE ! » (optionnel mais fortement recommandé)</li>
+        </ol>
+    </div>
+
+    <div class="blague">
+        <p>Si ça ne marche pas tout de suite :<br>
+        <strong>Tu as probablement oublié le <code>npm install</code>.<br>
+        Bienvenue dans le club très fermé des gens qui lisent les erreurs en diagonale.</strong>
+        </p>
+    </div>
+
+    <p style="text-align:center; margin:4rem 0; font-size:1.4em;">
+        <strong>Félicitations ! Tu viens de créer ton premier projet React moderne.</strong><br><br>
+        Tu es officiellement plus rapide que 97 % des devs qui utilisent encore Create React App en 2025.<br><br>
+        <a href="/02-jsx.html" style="color:#2563eb; font-weight:bold;">➡️ Module suivant : JSX – Le HTML sous stéroïdes</a>
+    </p>
+
+</main>
+
+</body>
+</html>

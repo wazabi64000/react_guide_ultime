@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5 – useEffect : le ninja de React</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif;; line-height: 1.8; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2 { color: #2563eb; }
+        pre { background:#1e293b; color:#e2e8f0; padding:1.8rem; border-radius:16px; overflow-x:auto; font-size:1.1em; }
+        .blague { background:#fef3c7; padding:2rem; border-radius:16px; border-left:12px solid #f59e0b; margin:3rem 0; font-size:1.2em; }
+        .important { background:#ecfdf5; padding:2rem; border-radius:16px; border-left:12px solid #10b981; }
+        .ninja { font-size: 6rem; text-align:center; margin:3rem 0; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 5 – useEffect<br>
+        <small style="color:#64748b;">Le hook qui fait des trucs quand tu regardes ailleurs</small>
+    </h1>
+
+    <div class="ninja">Ninja</div>
+
+    <div class="blague">
+        <p>useEffect, c’est comme Perrine qui range ta chambre quand tu as le dos tourné :<br>
+        <strong>Tu ne sais pas exactement quand ça arrive, mais quand tu reviens… c’est propre.</strong></p>
+    </div>
+
+    <h2>Les 3 moments où useEffect passe à l’action</h2>
+
+    <div class="important">
+        <pre>
+// 1. Au montage (quand le composant apparaît)
+useEffect(() => { console.log("Salut, je suis né !"); }, []);
+
+// 2. À chaque render (attention, danger)
+useEffect(() => { console.log("Je passe mon temps à rerender…"); });
+
+// 3. Quand une variable change (le plus utilisé)
+useEffect(() => { fetchUser(userId); }, [userId]);
+        </pre>
+    </div>
+
+    <h2>Exemple réel : Marie qui charge ses todos</h2>
+
+    <pre>
+useEffect(() => {
+  let annule = false;
+
+  fetch(`https://api.marie-todos.com/${userId}`)
+    .then(res => res.json())
+    .then(data => {
+      if (!annule) setTodos(data);
+    });
+
+  // Nettoyage (quand le composant meurt ou avant le prochain effet)
+  return () => { annule = true; };
+}, [userId]);
+    </pre>
+
+    <div class="blague">
+        <p>Oublier le cleanup dans un useEffect avec fetch ?<br>
+        <strong>React te met un warning « Can't perform a React state update on an unmounted component »<br>
+        Traduction : « Tu viens de faire une fuite mémoire, bravo Léo. »</strong></p>
+    </div>
+
+    <h2>Exercice légendaire : l’horloge qui ne ment jamais</h2>
+
+    <div class="important">
+        <p>Crée un composant <code>Horloge.jsx</code> qui affiche l’heure en temps réel.</p>
+        <p>Règles :</p>
+        <ul>
+            <li>Un <code>setInterval</code> dans useEffect</li>
+            <li>Nettoyage obligatoire avec <code>clearInterval</code></li>
+            <li>Bonus : format 24h + secondes qui clignotent</li>
+        </ul>
+    </div>
+
+    <p style="text-align:center; margin:6rem 0; font-size:2em;">
+        <strong>useEffect maîtrisé = tu es officiellement un sorcier React niveau 2</strong><br><br>
+        <a href="./07-usecontext.html" style="color:#ec4899; font-weight:bold; font-size:1.5em;">
+            Module suivant : useContext – fini le prop-drilling infernal
+        </a>
+    </p>
+
+</main>
+</body>
+</html>

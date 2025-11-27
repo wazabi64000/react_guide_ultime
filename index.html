@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation React + Vite – La plus drôle et la plus sérieuse à la fois</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.7; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2 { color: #2563eb; }
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+        th, td { border: 1px solid #ddd; padding: 1rem; text-align: left; }
+        th { background: #e0f2fe; font-weight: bold; }
+        .highlight { background: #fffbeb; padding: 2rem; border-left: 8px solid #f59e0b; border-radius: 8px; font-size: 1.1em; }
+        .emoji { font-size: 1.5em; }
+        .blague { background: #f0fdf4; padding: 1rem; border-radius: 8px; margin: 1.5rem 0; border-left: 5px solid #22c55e; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "./modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Bienvenue dans la Formation React + Vite<br>
+        <small style="color:#64748b;">La seule où tu vas rire en apprenant useEffect</small>
+    </h1>
+
+    <div class="highlight">
+        <p><strong>Salut toi, futur ninja React</strong></p>
+        <p>Tu es sur le point d’embarquer dans la formation la plus pédagogique, la plus complète… et surtout <strong>la plus drôle</strong> jamais créée en français.</p>
+        <p>Oui, parce qu’on peut expliquer le Virtual DOM sérieusement tout en balançant des blagues plus nulles que ton dernier console.log("je suis perdu").</p>
+    </div>
+
+    <div class="blague">
+        <p>Pourquoi React a-t-il rompu avec Angular ?<br>
+        <strong>Parce qu’il en avait marre des templates à deux sens… il voulait juste du one-way data flow, tranquille</strong></p>
+    </div>
+
+    <h2>Les 10 modules qui vont te transformer en machine à composants</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Module</th>
+                <th>Titre (et petite blague intégrée)</th>
+                <th>Ce que tu vas vraiment apprendre (promis, c’est du lourd)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>0</strong></td>
+                <td>Installation – Vite, c’est la vie</td>
+                <td>Pourquoi on abandonne Create-React-App plus vite que ton ex t’a ghosté</td>
+            </tr>
+            <tr>
+                <td><strong>1</strong></td>
+                <td>JSX – Le HTML qui a pris des stéroïdes JavaScript</td>
+                <td>Comprendre pourquoi <code>&lt;div&gt;</code> peut maintenant faire des câlins à du JS sans se faire gronder</td>
+            </tr>
+            <tr>
+                <td><strong>2</strong></td>
+                <td>Composants & Props – Les Lego pour adultes</td>
+                <td>Comment passer des données sans faire comme ton collègue qui forwarde 50 emails « FYI »</td>
+            </tr>
+            <tr>
+                <td><strong>3</strong></td>
+                <td>State – Parce que ton appli doit avoir une mémoire (pas comme toi après 3 bières)</td>
+                <td>useState, les formulaires, et pourquoi cliquer 50 fois sur un bouton ne doit pas crasher ton PC</td>
+            </tr>
+            <tr>
+                <td><strong>4</strong></td>
+                <td>Hooks – Le moment où tu te demandes pourquoi tu as souffert avec les classes</td>
+                <td>useEffect qui te fait dire « ah d’accord, c’est ÇA la vie », useRef pour dompter les éléments récalcitrants</td>
+            </tr>
+            <tr>
+                <td><strong>5</strong></td>
+                <td>State Global – Context, Reducer et la paix dans le monde (des props)</td>
+                <td>Arrêter de faire du prop-drilling plus long que la file d’attente chez Free le jour de la sortie iPhone</td>
+            </tr>
+            <tr>
+                <td><strong>6</strong></td>
+                <td>React Router – Parce que changer de page sans recharger, c’est la classe</td>
+                <td>Naviguer comme un grand, avec loaders qui chargent avant que tu aies fini ton café</td>
+            </tr>
+            <tr>
+                <td><strong>7</strong></td>
+                <td>TanStack Query – L’API fetching qui te fait oublier fetch() et useEffect à jamais</td>
+                <td>Du caching, du refetch, des mutations… et zéro larmes</td>
+            </tr>
+            <tr>
+                <td><strong>8</strong></td>
+                <td>Performance – Parce que personne n’aime attendre (sauf ta mère quand tu rentres à 4h du mat)</td>
+                <td>Memo, lazy, Suspense… et ton appli qui passe de tracteur à Formule 1</td>
+            </tr>
+            <tr>
+                <td><strong>9</strong></td>
+                <td>Projet Final – Le moment où tu te dis « wow, je sais coder »</td>
+                <td>Une vraie app, propre, testée, déployée… et tu pourras enfin mettre « React Expert » sur ton LinkedIn sans mentir</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="blague">
+        <p>Différence entre un junior et un senior React ?<br>
+        <strong>Le junior met tout dans un seul fichier App.jsx.<br>
+        Le senior met tout dans un seul useEffect.</strong></p>
+    </div>
+
+    <h2>Pourquoi cette formation est (vraiment) différente</h2>
+    <ul>
+        <li>Explications avec des analogies dignes d’un stand-up (mais en mieux)</li>
+        <li>Blagues nulles à chaque section (c’est thérapeutique)</li>
+        <li>Exercices qui ne te font pas pleurer (bon ok, un peu)</li>
+        <li>Quiz interactifs à la fin de chaque module (avec des gifs de chats si tu as tout bon)</li>
+        <li>On t’apprend aussi les mauvaises pratiques… pour que tu puisses les reconnaître chez ton futur collègue</li>
+        <li>Et surtout : zéro bullshit, 100 % de concret</li>
+    </ul>
+
+    <p style="text-align:center; margin: 4rem 0; font-size: 1.5em;">
+        <strong>Prêt(e) à devenir un monstre du React tout en rigolant ?</strong><br><br>
+        Ouvre le menu latéral → Module <a href="./01-installation.html">0</a> → Et c’est parti mon kiki !
+    </p>
+
+</main>
+
+</body>
+</html>

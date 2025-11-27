@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1 – JSX & Structure du projet (le moment où tu tombes amoureux)</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.7; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2, h3 { color: #2563eb; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 1.5rem; border-radius: 12px; overflow-x: auto; font-size: 1.1em; }
+        .blague { background: #f0fdf4; padding: 1.4rem; border-radius: 10px; border-left: 6px solid #22c55e; margin: 2rem 0; }
+        .important { background: #fef3c7; padding: 1.4rem; border-radius: 10px; border-left: 6px solid #f59e0b; }
+        .mindblown { font-size: 3rem; text-align: center; margin: 2rem 0; }
+        code { background: #e0e7ff; padding: 0.2rem 0.5rem; border-radius: 6px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 1 – JSX & Structure du projet<br>
+        <small style="color:#64748b;">Ou le jour où tu as vu du HTML dans du JavaScript… et que tu as dit « WTF » (puis « wow »)</small>
+    </h1>
+
+    <div class="mindblown">Explosé</div>
+
+    <div class="blague">
+        <p>Un développeur vanilla regarde du JSX pour la première fois :<br>
+        <strong>« Mais… c’est du HTML dans mon JS ?! C’est un crime contre l’humanité ! »</strong><br>
+        Un développeur React 3 mois plus tard :<br>
+        <strong>« Touche pas à mon JSX ou je te mords. »</strong>
+        </p>
+    </div>
+
+    <h2>1. D’abord, on range sa chambre : la structure du projet</h2>
+
+    <p>Ouvre ton projet Vite. Tu vas voir un dossier <code>src/</code> qui ressemble à ça :</p>
+
+    <div class="important">
+        <pre>
+src/
+├── assets/          → Tes images, polices, icônes (le bordel autorisé)
+├── components/      → TES FUTURS MEILLEURS AMIS (on y met tout ce qui est réutilisable)
+├── pages/           → Tes vraies pages (Home, About, Dashboard…)
+├── App.jsx          → Le chef d’orchestre (il appelle tout le monde)
+└── main.jsx         → Le gars qui dit « React, envahis le DOM ! »
+        </pre>
+    </div>
+
+    <p><strong>Règle d’or :</strong> Si tu te demandes « où je mets ce composant ? », la réponse est presque toujours : <code>components/</code>.</p>
+
+    <h2>2. JSX : le moment où ton cerveau fait « tilt »</h2>
+
+    <p>JSX = JavaScript XML → c’est du HTML… mais en réalité c’est <strong>100 % du JavaScript déguisé</strong>.</p>
+
+    <div class="blague">
+        <p>En vrai, quand tu écris ça :</p>
+        <pre>&lt;h1&gt;Salut Mohammed !&lt;/h1&gt;</pre>
+        <p>Babel (le traducteur magique) le transforme en ça :</p>
+        <pre>React.createElement("h1", null, "Salut Mohammed !")</pre>
+        <p>Et toi tu pleures de joie parce que t’as plus besoin d’écrire cette horreur.</p>
+    </div>
+
+    <h2>Exemple qui fait mouche</h2>
+
+    <pre>
+function Bienvenue() {
+  const prenom = "Marie";    // ← JavaScript pur
+
+  return (
+    &lt;h1&gt;Salut {prenom} ! Tu es trop forte en React !&lt;/h1&gt;
+  );
+}
+    </pre>
+
+    <p>Ce que tu vois → du HTML avec des moustaches { }<br>
+    Ce que le navigateur voit → du <code>React.createElement()</code> ultra-optimisé</p>
+
+    <h2>Les 4 règles sacrées du JSX (à tatouer sur ton front)</h2>
+
+    <div class="important">
+        <ol>
+            <li><strong>Toujours fermer ses balises</strong> → <code>&lt;br /&gt;</code> ou <code>&lt;img src="..." /&gt;</code> (oui, même les solitaires)</li>
+            <li><strong>Un seul élément racine</strong> → enveloppe tout dans un <code>&lt;div&gt;</code> ou <code>&lt;&gt;&lt;/&gt;</code> (fragment)</li>
+            <li><strong>class → className</strong> (parce que <code>class</code> est un mot réservé en JS)</li>
+            <li><strong>Les noms de composants commencent par une MAJUSCULE</strong> → <code>&lt;Bienvenue /&gt;</code> OK, <code>&lt;bienvenue /&gt;</code> → React te prend pour du HTML normal</li>
+        </ol>
+    </div>
+
+    <h2>Exercice pratique : ton premier composant personnalisé</h2>
+
+    <div class="important">
+        <p><strong>Objectif : créer un composant qui te fait un compliment personnalisé</strong></p>
+        <ol>
+            <li>Crée un dossier <code>src/components/</code></li>
+            <li>Crée un fichier <code>HelloMoi.jsx</code></li>
+            <li>Écris ce code magique :</li>
+            <pre>
+function HelloMoi() {
+  const prenom = "TON PRÉNOM ICI";   // ← change ça !
+
+  return (
+    &lt;div style={{ textAlign: "center", margin: "50px", fontSize: "2rem" }}&gt;
+      &lt;h2&gt;Salut {prenom} !&lt;/h2&gt;
+      &lt;p&gt;Tu es en train de devenir un monstre du React.&lt;/p&gt;
+      &lt;p&gt;Et oui, c'est normal de kiffer.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default HelloMoi;
+            </pre>
+            <li>Dans <code>App.jsx</code>, importe et affiche ton composant :</li>
+            <pre>
+import HelloMoi from './components/HelloMoi';
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;HelloMoi /&gt;
+    &lt;/&gt;
+  )
+}
+            </pre>
+            <li>Sauvegarde → regarde le navigateur → et laisse l’émotion t’envahir</li>
+        </ol>
+    </div>
+
+    <div class="blague">
+        <p>Si tu as oublié <code>export default</code> :<br>
+        <strong>React te regarde avec les yeux de quelqu’un qui vient de voir un chat faire du skate.</strong>
+        </p>
+    </div>
+
+    <p style="text-align:center; margin:5rem 0; font-size:1.6em;">
+        <strong>Bravo ! Tu viens d’écrire ton premier vrai composant React.</strong><br><br>
+        Tu n’es plus un simple mortel. Tu es désormais un <strong>Reacteur</strong>.<br><br>
+        <a href="./03-css-bootstrap.html" style="color:#2563eb; font-weight:bold; font-size:1.2em;">
+            Prochain module : Les Props – comment passer des données comme un grand
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>

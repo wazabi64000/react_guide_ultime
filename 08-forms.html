@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7 – Formulaires : plus jamais de douleur</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 7 – Formulaires propres<br>
+        <small style="color:#64748b;">React Hook Form + Joi = la fin de la souffrance</small>
+    </h1>
+
+    <div class="blague">
+        <p>Les formulaires en React sans React Hook Form ?<br>
+        <strong>C’est comme faire la vaisselle sans éponge : ça finit par marcher, mais tu pleures.</strong></p>
+    </div>
+
+    <h2>Installation (une seule fois dans ta vie)</h2>
+    <pre>npm install react-hook-form @hookform/resolvers joi</pre>
+
+    <h2>Formulaire d’inscription de Marie (le plus beau du monde)</h2>
+
+    <pre>
+const schema = Joi.object({
+  pseudo: Joi.string().min(3).required(),
+  email: Joi.string().email({ tlds: { allow: false } }).required(),
+  password: Joi.string().min(8).required(),
+  confirm: Joi.ref('password')
+});
+
+function RegisterForm() {
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: joiResolver(schema)
+  });
+
+  const onSubmit = (data) => {
+    alert("Inscription réussie pour " + data.pseudo + " !");
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input {...register("pseudo")} placeholder="Pseudo" />
+      {errors.pseudo && <p>Minimum 3 caractères !</p>}
+
+      <input {...register("email")} type="email" placeholder="Email" />
+      {errors.email && <p>Email invalide, Marie !</p>}
+
+      <input {...register("password")} type="password" />
+      <input {...register("confirm")} type="password" placeholder="Confirmer" />
+      {errors.confirm && <p>Les mots de passe ne matchent pas</p>}
+
+      <button type="submit">S’inscrire</button>
+    </form>
+  );
+}
+    </pre>
+
+    <p style="text-align:center; margin:6rem 0; font-size:2em;">
+        <strong>Plus jamais tu ne feras un formulaire à la main.</strong><br><br>
+        <a href="./09-router.html" style="color:#ec4899; font-weight:bold; font-size:1.5em;">
+            Module suivant : React Router – changer de page sans recharger
+        </a>
+    </p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4 – useState : le moment où ton appli prend vie</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.8; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        h1, h2, h3 { color: #2563eb; }
+        pre { background:#1e293b; color:#e2e8f0; padding:1.8rem; border-radius:16px; overflow-x:auto; font-size:1.1em; }
+        .blague { background:#ecfdf5; padding:1.8rem; border-radius:16px; border-left:10px solid #10b981; margin:3rem 0; font-size:1.1em; }
+        .important { background:#fef3c7; padding:1.8rem; border-radius:16px; border-left:10px solid #f59e0b; }
+        .boom { font-size: 5rem; text-align:center; margin:3rem 0; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
+    </style>
+</head>
+<body>
+
+<script type="module">
+    import { loadNavbar } from "../modules/navbar.js";
+    loadNavbar();
+</script>
+
+<main>
+
+    <h1>Module 4 – useState<br>
+        <small style="color:#64748b;">Le hook qui transforme ton composant d’une statue en être vivant</small>
+    </h1>
+
+    <div class="boom">BOOM</div>
+
+    <div class="blague">
+        <p>Avant useState : ton composant est comme Léo après 3 verres → il affiche toujours la même chose.<br>
+        <strong>Après useState : il réagit, il change, il vit… il devient intéressant !</strong></p>
+    </div>
+
+    <h2>Analogie ultime (à raconter à ta grand-mère)</h2>
+    <p><strong>useState</strong>, c’est comme un Post-it magique collé sur ton composant :</p>
+    <ul>
+        <li>Tu y notes une valeur (0, "Marie", false, une liste de courses…)</li>
+        <li>Quand tu changes le Post-it → React prend une nouvelle photo du composant</li>
+        <li>Et paf, l’écran se met à jour comme par magie</li>
+    </ul>
+
+    <h2>Le code qui a fait pleurer 3 millions de développeurs</h2>
+
+    <pre>
+import { useState } from 'react';
+
+export default function CompteurDeLegende() {
+  const [score, setScore] = useState(0);
+
+  return (
+    &lt;div style={{ textAlign: "center", fontSize: "2rem", padding: "50px" }}&gt;
+      &lt;h2&gt;Score de Marie : {score} points&lt;/h2&gt;
+      
+      &lt;button onClick={() =&gt; setScore(prev =&gt; prev + 1)} 
+              style={{fontSize: "3rem", margin: "0 20px"}}&gt;Plus&lt;/button&gt;
+      
+      &lt;button onClick={() =&gt; setScore(0)} 
+              style={{background:"red", color:"white"}}&gt;
+        Reset (comme Perrine quand elle perd)
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+    </pre>
+
+    <div class="important">
+        <p><strong>La règle d’or que 99 % des juniors oublient :</strong></p>
+        <p>Toujours utiliser la forme fonctionnelle quand tu dépends de l’ancienne valeur :</p>
+        <pre>
+// MAL (parfois ça marche, parfois non)
+setScore(score + 1);
+
+// BIEN (100 % fiable, même si React batch 50 mises à jour)
+setScore(prev =&gt; prev + 1);
+        </pre>
+    </div>
+
+    <div class="blague">
+        <p>Mohammed qui écrit <code>setScore(score + 1)</code> 5 fois rapidement :<br>
+        <strong>« Pourquoi ça n’augmente que de 1 ?! »</strong><br>
+        React : « Parce que tu es mignon, mais tu fais n’importe quoi. »</p>
+    </div>
+
+    <h2>Exercice légendaire : Todo App de Marie (la vraie)</h2>
+
+    <div class="important">
+        <p><strong>Objectif : créer une vraie Todo List qui déchire</strong></p>
+        <ol>
+            <li>Crée <code>TodoApp.jsx</code></li>
+            <li>Deux états :
+                <ul>
+                    <li><code>taches</code> → tableau d’objets { id, texte, fait }</li>
+                    <li><code>nouveauTexte</code> → string pour l’input</li>
+                </ul>
+            </li>
+            <li>Ajouter une tâche avec Entrée ou bouton</li>
+            <li>Cocher/décocher une tâche (toggle)</li>
+            <li>Bonus cosmique : bouton « Supprimer » + animation de mort stylée</li>
+        </ol>
+
+        <p>Exemple de structure :</p>
+        <pre>
+const [taches, setTaches] = useState([
+  { id: 1, texte: "Apprendre useState", fait: true },
+  { id: 2, texte: "Devenir un dieu React", fait: false }
+]);
+        </pre>
+    </div>
+
+    <div class="blague">
+        <p>Quand tu auras fini cet exercice :<br>
+        <strong>Tu pourras officiellement dire que tu sais faire une appli interactive.</strong><br>
+        Et tu auras le droit de mépriser ceux qui font encore tout en vanilla JS.</p>
+    </div>
+
+    <p style="text-align:center; margin:6rem 0; font-size:2em;">
+        <strong>useState n’est pas juste un hook.<br>
+        C’est le début de ta transformation en sorcier React.</strong><br><br><br>
+        <a href="/06-useeffect.html" style="color:#ec4899; font-weight:bold; font-size:1.4em; background:#1e293b; color:white; padding:1rem 2rem; border-radius:99px; text-decoration:none;">
+            Module suivant : useEffect – le hook qui fait des trucs tout seul
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>
